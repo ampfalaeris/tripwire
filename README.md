@@ -5,16 +5,19 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/ampfalaeris/tripwire/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ampfalaeris/tripwire/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 The goal of tripwire is to …
 
 ## Installation
 
-You can install the development version of tripwire like so:
+You can install the development version of tripwire from
+[GitHub](https://github.com/) with:
 
 ``` r
-# FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
+# install.packages("pak")
+pak::pak("ampfalaeris/tripwire")
 ```
 
 ## Example
