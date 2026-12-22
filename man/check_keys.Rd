@@ -2,7 +2,7 @@
 % Please edit documentation in R/check_keys.R
 \name{check_keys}
 \alias{check_keys}
-\title{Check that key columns uniquely identify rows.}
+\title{Check that key columns uniquely identify rows}
 \usage{
 check_keys(df, keys)
 }
@@ -19,8 +19,8 @@ key names joined with \code{" + "} ("column"), number of failing rows ("n_fail")
 pass/fail verdict ("pass"), and a list column of failing rows ("rows").
 }
 \description{
-This function verifies that key columns contain missing (\code{NA} or blank)
-or duplicated rows.Missing and duplicate keys are reported separately
+This function verifies that key columns contain no missing (\code{NA} or blank)
+or duplicated rows. Missing and duplicate keys are reported separately
 in a two-row data frame, also providing the positions of the failing rows.
 }
 \details{
@@ -31,7 +31,7 @@ Factors are converted to character so an explicit \code{NA}
 factor level counts as missing.
 \item Every row of a duplicate group is flagged.
 Duplicates are judged on the combination of all key columns,
-not on each column separately
+not on each column separately.
 \item Rows with a missing key are left out of the duplicate check.
 \item Rows are reported by position.
 \item A zero-row data.frame returns \code{pass = TRUE} for both checks.
@@ -42,6 +42,6 @@ not on each column separately
 test_df <- data.frame(
   "a" = c(NA, rep("001", 2), rep("002", 3), "003", ""),
   "b" = c(2, NA, NA, 1, 2, 2, 1, 1)
-)
+) # rows 2 and 3 are identical but both missing a key, so they are not counted as duplicates
 check_keys(test_df, c("a", "b"))
 }
