@@ -1,21 +1,25 @@
 Package: tripwire
 Type: Package
-Title: What the Package Does (Title Case)
+Title: Loud, Lightweight Checks for Data Frames
 Version: 0.1.0
 Authors@R: c(
     person(
-      "Jane", "Doe",
-      email = "jane@example.com",
+      "Adam", "Partin",
+      email = "ampartin3@gmail.com",
       role = c("aut", "cre")
     )
   )
-Description: More about what it does (maybe more than one line).
-    Continuation lines should be indented.
+Description: Lightweight checks for analysis datasets that report missing 
+    and duplicated keys, out-of-range values, excess missingness and 
+    orphaned records in one consistent results table, with an option to 
+    stop on failure. Works with data frames, tibbles and data tables.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
 Suggests: 
-    testthat (>= 3.0.0)
+    data.table,
+    tibble,
+    testthat (>= 3.3.0)
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.2
 URL: https://github.com/ampfalaeris/tripwire

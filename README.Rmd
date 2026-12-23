@@ -17,9 +17,10 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/ampfalaeris/tripwire/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ampfalaeris/tripwire/actions/workflows/R-CMD-check.yaml)
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
-The goal of tripwire is to ...
+The goal of tripwire is to provide a simple, lightweight package that catches bad data before reaching any analysis step(s). tripwire is a small package built using base R functions and does not require large imports/dependencies and fails loudly.
 
 ## Installation
 
@@ -32,25 +33,13 @@ pak::pak("ampfalaeris/tripwire")
 
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
-
 ```{r example}
-#library(tripwire)
-## basic example code
+library(tripwire)
+
+check_keys(toy_visits, c("USUBJID", "VISITNUM"))
+
 ```
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so:
+## Related Packages
 
-```{r cars}
-summary(cars)
-```
-
-You'll still need to render `README.Rmd` regularly, to keep `README.md` up-to-date. `devtools::build_readme()` is handy for this.
-
-You can also embed plots, for example:
-
-```{r pressure, echo = FALSE}
-plot(pressure)
-```
-
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.
+`pointblank`, `validate`, `assertr`, `diffdf`, and `data.checker`
