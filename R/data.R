@@ -5,7 +5,7 @@
 #'
 #' * Rows 1 - 3, and 6 are clean entries that will pass key checks.
 #'
-#' * Rows 4 and 5 contain duplicate key values (`USUBJID` "002", `VISITNUM` "2").
+#' * Rows 4 and 5 contain duplicate key values (`USUBJID` "002", `VISITNUM` 2).
 #'
 #' * Row 7 contains a blank `USUBJID`.
 #'
