@@ -3,12 +3,13 @@
 \docType{data}
 \name{toy_visits}
 \alias{toy_visits}
-\title{Example visit records with planted key faults}
+\title{Example visit records with planted faults}
 \format{
-A data frame with 11 rows and 2 variables:
+A data frame with 11 rows and 3 variables:
 \itemize{
 \item \code{USUBJID}: character, synthetic subject IDs denoted as 001 - 005.
 \item \code{VISITNUM}: numeric, synthetic visit number for each subject ID.
+\item \code{WEIGHT}: numeric, synthetic mouse body weight (grams) at \code{VISITNUM} per \code{USUBJID}.
 }
 }
 \source{
@@ -22,7 +23,8 @@ A simple made-up data set to show functionality of package
 functions. Planted faults by row:
 \itemize{
 \item Rows 1 - 3, and 6 are clean entries that will pass key checks.
-\item Rows 4 and 5 contain duplicate key values (\code{USUBJID} "002", \code{VISITNUM} "2").
+\item Rows 3, 6, and 9 contain missing \code{WEIGHT} values.
+\item Rows 4 and 5 contain duplicate key values (\code{USUBJID} "002", \code{VISITNUM} 2).
 \item Row 7 contains a blank \code{USUBJID}.
 \item Row 8 is missing \code{VISITNUM}.
 \item Row 9 contains a missing \code{USUBJID}.
@@ -32,6 +34,7 @@ both missing \code{VISITNUM} (counted as missing, not duplicated).
 }
 \examples{
 check_keys(toy_visits, c("USUBJID", "VISITNUM"))
+check_missings(toy_visits)
 
 }
 \keyword{datasets}
