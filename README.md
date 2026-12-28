@@ -11,9 +11,10 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 <!-- badges: end -->
 
 The goal of tripwire is to provide a simple, lightweight package that
-catches bad data before reaching any analysis step(s). tripwire is a
-small package built using base R functions and does not require large
-imports/dependencies and fails loudly.
+catches bad data before reaching any analysis step(s). It is written in
+base R with no imported packages, and it fails loudly: tripwire() stops
+(or warns) when a check fails, and every check returns the same
+five-column results table.
 
 ## Installation
 

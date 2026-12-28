@@ -20,7 +20,7 @@ knitr::opts_chunk$set(
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
-The goal of tripwire is to provide a simple, lightweight package that catches bad data before reaching any analysis step(s). tripwire catches bad data before it reaches an analysis. It is written in base R with no imported packages, and it fails loudly: tripwire() stops (or warns) when a check fails, and every check returns the same five-column results table.
+The goal of tripwire is to provide a simple, lightweight package that catches bad data before reaching any analysis step(s). It is written in base R with no imported packages, and it fails loudly: tripwire() stops (or warns) when a check fails, and every check returns the same five-column results table.
 
 ## Installation
 
