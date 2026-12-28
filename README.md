@@ -30,10 +30,52 @@ pak::pak("ampfalaeris/tripwire")
 ``` r
 library(tripwire)
 
+# Check key columns for missing and duplicated values
 check_keys(toy_visits, c("USUBJID", "VISITNUM"))
 #>             check             column n_fail  pass            rows
 #> 1    keys_missing USUBJID + VISITNUM      5 FALSE 7, 8, 9, 10, 11
 #> 2 keys_duplicated USUBJID + VISITNUM      2 FALSE            4, 5
+
+# Check each column for missing values
+check_missings(toy_visits)
+#>          check   column n_fail  pass      rows
+#> 1 data_missing  USUBJID      2 FALSE      7, 9
+#> 2 data_missing VISITNUM      3 FALSE 8, 10, 11
+#> 3 data_missing   WEIGHT      3 FALSE   3, 6, 9
+
+# Allow up to 30% missing values per column
+check_missings(toy_visits, max_prop = 0.3)
+#>          check   column n_fail pass      rows
+#> 1 data_missing  USUBJID      2 TRUE      7, 9
+#> 2 data_missing VISITNUM      3 TRUE 8, 10, 11
+#> 3 data_missing   WEIGHT      3 TRUE   3, 6, 9
+```
+
+By default, `tripwire()` runs both checks and stops if any fail:
+
+``` r
+tripwire(toy_visits,
+         keys = c("USUBJID", "VISITNUM"),
+         cols = "WEIGHT")
+#> Error:
+#> ! 3 checks failed: keys_missing (USUBJID + VISITNUM, 5 rows), keys_duplicated (USUBJID + VISITNUM, 2 rows), data_missing (WEIGHT, 3 rows)
+```
+
+Set `on_fail = "warn"` to continue, then read the combined results with
+`tripwire_results()`:
+
+``` r
+tripwire(toy_visits,
+         keys = c("USUBJID", "VISITNUM"),
+         cols = "WEIGHT",
+         on_fail = "warn") |>
+  tripwire_results()
+#> Warning: 3 checks failed: keys_missing (USUBJID + VISITNUM, 5 rows),
+#> keys_duplicated (USUBJID + VISITNUM, 2 rows), data_missing (WEIGHT, 3 rows)
+#>             check             column n_fail  pass            rows
+#> 1    keys_missing USUBJID + VISITNUM      5 FALSE 7, 8, 9, 10, 11
+#> 2 keys_duplicated USUBJID + VISITNUM      2 FALSE            4, 5
+#> 3    data_missing             WEIGHT      3 FALSE         3, 6, 9
 ```
 
 ## Related Packages

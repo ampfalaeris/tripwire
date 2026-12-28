@@ -3,7 +3,7 @@
 #' @description A simple made-up data set to show functionality of package
 #' functions. Planted faults by row:
 #'
-#' * Rows 1 - 3, and 6 are clean entries that will pass key checks.
+#' * Rows 1 - 3, and 6 will pass key checks.
 #'
 #' * Rows 3, 6, and 9 contain missing `WEIGHT` values.
 #'

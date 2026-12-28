@@ -76,8 +76,6 @@ check_keys <- function(df, keys) {
   res <- list()
   for(k in keys) {
     tmp_col <- df[[k]]
-
-    # converting to character so an explicit NA factor level counts as missing
     missings <- catch_missings(tmp_col)
 
     vector_na <- vector_na | missings

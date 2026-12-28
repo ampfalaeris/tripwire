@@ -1,8 +1,9 @@
-#' One stop shop to check missing values and missing/duplicated key values
+#' One-stop shop to check missing values and missing/duplicated key values
 #'
 #' This function runs the check_keys() (if keys are given)
 #' and the missing check (check_missings()), combines the results,
-#' and then errors (default) or warns which rows and columns fail these checks.
+#' and then errors (default) or warns which columns fail these checks
+#' and the number of failures in each.
 #'
 #' @details
 #' See [check_keys()] and [check_missings()] for how each check evaluates rows.
@@ -77,8 +78,8 @@ tripwire <- function(df, keys = NULL, cols = names(df),
 #' @description This function returns the check results attached by tripwire().
 #'
 #' @param x data returned by tripwire().
-#' @return An n x 5 data.frame (Where n is the number of columns
-#' checked for missing values)of validation check results, otherwise
+#' @return An n x 5 data.frame (where n is the number of columns
+#' checked for missing values) of validation check results, otherwise
 #' if keys are provided a (2 + n) x 5 data.frame of check results.
 #' The columns report type of check ("check"),
 #' column names ("column"), number of failing rows ("n_fail"),

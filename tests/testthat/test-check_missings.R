@@ -151,19 +151,19 @@ test_that("duplicated cols fire the correct error", {
 
 test_that("improper max_prop input fires loud error", {
   expect_error(check_missings(toy_visits, cols = "WEIGHT", max_prop = -0.1),
-               "Max_prop value must be a number between 0 and 1.",
+               "max_prop value must be a number between 0 and 1.",
                fixed = TRUE)
   expect_error(check_missings(toy_visits, cols = "WEIGHT", max_prop = NA),
-               "Max_prop parameter must be a numeric value, not character or NA.",
+               "max_prop parameter must be a numeric value, not character or NA.",
                fixed = TRUE)
   expect_error(check_missings(toy_visits, cols = "WEIGHT", max_prop = c(0, 0.5)),
-               "Max_prop parameter must be length 1.",
+               "max_prop parameter must be length 1.",
                fixed = TRUE)
   expect_error(check_missings(toy_visits, cols = "WEIGHT", max_prop = NaN),
-               "Max_prop parameter must be a numeric value, not character or NA.",
+               "max_prop parameter must be a numeric value, not character or NA.",
                fixed = TRUE)
   expect_error(check_missings(toy_visits, cols = "WEIGHT", max_prop = "0.2"),
-               "Max_prop parameter must be a numeric value, not character or NA.",
+               "max_prop parameter must be a numeric value, not character or NA.",
                fixed = TRUE)
 })
 

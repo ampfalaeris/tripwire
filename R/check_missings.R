@@ -16,16 +16,15 @@
 #'
 #' * A zero-row data.frame returns `pass = TRUE` for all columns.
 #'
-#' * `Max_prop`: the acceptable proportion of rows missing in each column.
+#' * `max_prop`: the acceptable proportion of rows missing in each column.
 #'   A column passes when its proportion of missing rows is at most `max_prop`.
 #'
 #' @param df A data.frame, tibble, or data.table
 #' @param cols Character vector of column names.
 #' @param max_prop Maximum proportion of missing rows allowed per column,
 #' from 0 to 1. Default 0, so any missing value fails.
-#' @return An nx5 data.frame of validation check results.
-#' A data.frame with one row per column in cols.
-#' The columns report type of check ("check"),
+#' @return An nx5 data.frame of validation check results with one row
+#' per column in cols. The columns report type of check ("check"),
 #' column names ("column"), number of failing rows ("n_fail"),
 #' pass/fail verdict ("pass"), and a list column of failing rows ("rows").
 #' @export
@@ -76,21 +75,21 @@ check_missings <- function(df, cols = names(df), max_prop = 0) {
 
   if(length(max_prop) != 1) {
     stop(
-      "Max_prop parameter must be length 1. ",
+      "max_prop parameter must be length 1. ",
       "Please check input."
     )
   }
 
   if(isTRUE(is.na(max_prop) || !is.numeric(max_prop))) {
     stop(
-      "Max_prop parameter must be a numeric value, not character or NA. ",
+      "max_prop parameter must be a numeric value, not character or NA. ",
       "Please check input."
     )
   }
 
   if(isFALSE(0 <= max_prop && max_prop <= 1)) {
     stop(
-      "Max_prop value must be a number between 0 and 1. ",
+      "max_prop value must be a number between 0 and 1. ",
       "Please check input."
     )
   }
