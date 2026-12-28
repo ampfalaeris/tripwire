@@ -2,3 +2,5 @@
 
 export(check_keys)
 export(check_missings)
+export(tripwire)
+export(tripwire_results)
